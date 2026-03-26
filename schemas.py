@@ -76,10 +76,9 @@ class MovieDetail(BaseModel):
 
 
 class MovieListResponse(BaseModel):
-    items: list[MovieShort]
+    items: list[MovieDetail]
     total: int
     page: int
-
 
 # ── Favourites ────────────────────────────────────────────────────────────────
 

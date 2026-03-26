@@ -32,9 +32,17 @@ def list_movies(
     movies = query.offset((page - 1) * limit).limit(limit).all()
 
     items = [
-        schemas.MovieShort(id=m.id, title=m.namefilm, year=m.year)
+        schemas.MovieDetail(id=m.id, title=m.namefilm, year=m.year, description=m.description,
+            genres=[
+            schemas.GenreOut(
+                id=mg.genre.id,
+                name=mg.genre.nameg
+            )
+            for mg in m.genres if mg.genre
+        ])
         for m in movies
     ]
+    print("1323412")
     return schemas.MovieListResponse(items=items, total=total, page=page)
 
 

@@ -1,6 +1,6 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
-from routers import auth, users, movies, favourites, groups
+from routers import auth, users, movies, favourites, groups, recommendations
 
 app = FastAPI(
     title="Movie Recommendations API",
@@ -11,9 +11,10 @@ app = FastAPI(
 PREFIX = "/api/v1"
 app.include_router(auth.router,        prefix=PREFIX)
 app.include_router(users.router,       prefix=PREFIX)
-app.include_router(favourites.router,  prefix=PREFIX)   # ВАЖНО: раньше movies!
+app.include_router(favourites.router,  prefix=PREFIX)
 app.include_router(movies.router,      prefix=PREFIX)
 app.include_router(groups.router,      prefix=PREFIX)
+app.include_router(recommendations.router, prefix=PREFIX)
 
 
 # Глобальный обработчик непойманных исключений
